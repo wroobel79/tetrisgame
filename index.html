@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10141e">
+    <meta name="description" content="A quick, colorful game of Tetris. Stack the blocks, clear lines, and beat your high score.">
+    <title>Blockfall — Tetris</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Blockfall home">
+          <span class="wordmark-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>BLOCKFALL</span>
+        </a>
+        <p class="topbar-note"><span class="status-dot"></span> THE CLASSIC, REBUILT</p>
+      </header>
+
+      <section class="game-layout" aria-label="Tetris game">
+        <div class="intro">
+          <p class="eyebrow">A LITTLE NOSTALGIA</p>
+          <h1>Find your<br><span>flow state.</span></h1>
+          <p class="intro-copy">Stack the shapes. Clear the lines.<br>Just one more round.</p>
+          <div class="best-card">
+            <span class="best-icon" aria-hidden="true">✦</span>
+            <div><span class="stat-label">PERSONAL BEST</span><strong id="best-score">000000</strong></div>
+          </div>
+        </div>
+
+        <section class="play-area" aria-label="Game board and controls">
+          <div class="game-panel">
+            <div class="panel-top">
+              <span class="panel-label"><span class="live-dot"></span> ARCADE MODE</span>
+              <span class="panel-level">LV <strong id="level">01</strong></span>
+            </div>
+
+            <div class="board-wrap">
+              <canvas id="game" width="300" height="600" aria-label="Tetris game board" role="img"></canvas>
+              <div class="board-message" id="board-message">
+                <span class="message-kicker">READY WHEN YOU ARE</span>
+                <strong id="message-title">Make it<br>count.</strong>
+                <button class="primary-button" id="start-button" type="button">Start game <span aria-hidden="true">↗</span></button>
+              </div>
+            </div>
+
+            <div class="board-footer">
+              <span><span class="keyboard-key">←</span><span class="keyboard-key">→</span> MOVE</span>
+              <span><span class="keyboard-key">↑</span> ROTATE</span>
+              <span><span class="keyboard-key">↓</span> DROP</span>
+            </div>
+          </div>
+
+          <aside class="side-panel" aria-label="Game statistics">
+            <div class="mini-card score-card">
+              <span class="stat-label">SCORE</span>
+              <strong class="big-stat" id="score">000000</strong>
+              <span class="score-accent" aria-hidden="true"></span>
+            </div>
+            <div class="mini-card">
+              <span class="stat-label">LINES</span>
+              <strong class="medium-stat" id="lines">00</strong>
+            </div>
+            <div class="mini-card next-card">
+              <div class="next-heading"><span class="stat-label">UP NEXT</span><span class="next-number">01</span></div>
+              <canvas id="next-piece" width="120" height="100" aria-label="Next Tetris piece"></canvas>
+            </div>
+            <button class="secondary-button" id="pause-button" type="button" disabled><span aria-hidden="true">Ⅱ</span> Pause <span class="button-shortcut">P</span></button>
+            <button class="secondary-button" id="restart-button" type="button"><span aria-hidden="true">↻</span> New game <span class="button-shortcut">R</span></button>
+            <div class="tip-card"><span class="tip-star" aria-hidden="true">✳</span><p>Clear 4 lines at once for a <strong>Tetris</strong> bonus.</p></div>
+          </aside>
+        </section>
+      </section>
+
+      <section class="mobile-controls" aria-label="Touch controls">
+        <div class="control-row">
+          <button type="button" data-action="left" aria-label="Move left">←</button>
+          <button type="button" data-action="rotate" aria-label="Rotate piece">↻</button>
+          <button type="button" data-action="right" aria-label="Move right">→</button>
+        </div>
+        <div class="control-row">
+          <button type="button" data-action="down" aria-label="Move down">↓<span>SOFT DROP</span></button>
+          <button type="button" data-action="hard-drop" aria-label="Hard drop">⇊<span>HARD DROP</span></button>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>BUILT FOR THE JOY OF ONE MORE GAME.</span>
+        <span>← → MOVE&nbsp;&nbsp; · &nbsp;&nbsp;↑ ROTATE&nbsp;&nbsp; · &nbsp;&nbsp;SPACE HARD DROP</span>
+      </footer>
+      <p class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></p>
+    </main>
+  </body>
+</html>
